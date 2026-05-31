@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="workspace two-column">
+    <aside class="tool-panel">
+        <h1>Cover QA</h1>
+        <form id="cover-form" class="stack">
+            <label>
+                Cover file
+                <input id="cover-file" type="file" name="cover" accept=".png,.pdf" required>
+            </label>
+            <button type="submit">Validate Cover</button>
+        </form>
+        <div class="rule-list">
+            <div><strong>Trim</strong><span>5x8 in front cover</span></div>
+            <div><strong>Safe area</strong><span>3mm side margins</span></div>
+            <div><strong>Award zone</strong><span>Bottom 9mm reserved</span></div>
+        </div>
+    </aside>
+
+    <section class="result-panel cover-results">
+        <div class="toolbar">
+            <div>
+                <h1>Validation Result</h1>
+                <p class="muted">Upload files as ISBN_text.png or ISBN_text.pdf.</p>
+            </div>
+            <button id="refresh-results" class="secondary" type="button">Refresh</button>
+        </div>
+        <div id="cover-output" class="cover-output empty">No cover validated yet.</div>
+        <div class="table-wrap cover-history">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>ISBN</th>
+                        <th>Status</th>
+                        <th>Confidence</th>
+                        <th>Issue</th>
+                    </tr>
+                </thead>
+                <tbody id="cover-history"></tbody>
+            </table>
+        </div>
+    </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/covers.js' %}"></script>
+{% endblock %}
